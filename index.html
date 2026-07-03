@@ -265,6 +265,15 @@
         <button class="logout-btn" id="logout-btn">Cerrar sesión</button>
       </div>
       <div class="welcome-line" id="welcome-line"></div>
+      <div style="text-align:center;margin-bottom:8px;">
+        <a id="saldo-link" href="#" target="_blank" style="display:none;text-decoration:none;
+           font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;
+           text-transform:uppercase;color:var(--epic-terra);background:rgba(184,96,43,0.1);
+           border:1px solid rgba(184,96,43,0.3);padding:5px 13px;border-radius:999px;
+           align-items:center;gap:5px;">
+          💳 Ver mi saldo
+        </a>
+      </div>
 
       <div class="section-row">
         <div class="section-num">01</div>
@@ -306,8 +315,17 @@
   }
 
   function renderMenu(data){
+    const socioTag = data.nSocio
+      ? ' · <span style="font-size:12px;letter-spacing:.12em;opacity:.7;">Socio #' + esc(data.nSocio) + '</span>'
+      : '';
     document.getElementById('welcome-line').innerHTML =
-      'Hola, <strong>' + esc(data.nombre) + '</strong> · Sede ' + esc(data.sede);
+      'Hola, <strong>' + esc(data.nombre) + '</strong> · Sede ' + esc(data.sede) + socioTag;
+    // Guardar n_socio para link de saldo
+    if (data.nSocio) {
+      document.getElementById('saldo-link').href =
+        'https://epicfarmsarg.github.io/epickiosko/saldo.html?q=' + encodeURIComponent(data.nSocio);
+      document.getElementById('saldo-link').style.display = 'inline-flex';
+    }
 
     // Productos
     const pGrid = document.getElementById('products-grid');
